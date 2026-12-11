@@ -1,15 +1,14 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
+<html lang="pt-BR" data-theme="dark"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b1530">
 <meta name="description" content="Croma — explore harmonias de cores, tons e sombras, extraia cores de imagens e copie em um clique.">
 <title>Croma — explorador de cores</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23818cf8'/%3E%3Cstop offset='1' stop-color='%23e879f9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   [hidden] { display: none !important; }
@@ -508,7 +507,8 @@
   .theme-toggle svg { width: 17px; height: 17px; color: var(--accent); }
 
   /* ---------- paleta personalizada ---------- */
-  .custom-panel { padding: 22px; margin: 0 0 42px; }\n  .custom-panel[hidden] { display:none !important; }
+  .custom-panel { padding: 22px; margin: 0 0 42px; }
+  .custom-panel[hidden] { display:none !important; }
   .custom-head { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:18px; }
   .custom-head h2 { font:700 18px var(--font-display); letter-spacing:-.02em; }
   .custom-head p { color:var(--muted); font-size:13px; line-height:1.5; margin-top:5px; }
@@ -549,6 +549,52 @@
     .custom-save > .btn { flex:1 1 auto; }
   }
 
+
+  /* ---------- proporção áurea e pré-visualização ---------- */
+  .golden-panel { margin: -12px 0 16px; }
+  .golden-head { display:flex; justify-content:flex-end; align-items:center; gap:8px; }
+  .golden-head .btn { height:36px; padding:0 12px; font-size:12px; border-radius:10px; }
+  .golden-info { width:36px; padding:0 !important; }
+  .golden-info[aria-expanded="true"] { background:var(--accent-soft); border-color:var(--accent); }
+  .golden-info svg { width:19px; height:19px; }
+  .golden-details { padding:18px; margin-top:10px; }
+  .golden-details h2 { font:700 17px var(--font-display); letter-spacing:-.025em; }
+  .golden-details > p { color:var(--muted); font-size:13px; line-height:1.55; margin-top:6px; }
+  .golden-formulas { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-top:14px; }
+  .golden-formula { border:1px solid var(--line); border-radius:12px; padding:12px; background:var(--panel-solid); min-width:0; }
+  .golden-formula strong { display:block; font:700 12px var(--font-body); margin-bottom:6px; }
+  .golden-formula span { display:block; font:500 11px/1.5 var(--font-mono); color:var(--muted); overflow-wrap:anywhere; }
+  .golden-details .golden-note { font-size:12px; margin-top:12px; }
+  .palette { margin-bottom:22px; }
+  .golden-palette { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .swatch__role { display:block; font:700 13px var(--font-body); margin-bottom:7px; color:var(--text); }
+  .golden-preview { padding:18px; margin:0 0 32px; }
+  .preview-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:14px; }
+  .preview-head h2 { font:700 17px var(--font-display); }
+  .preview-mode { color:var(--muted); font:600 11px var(--font-mono); }
+  .golden-demo { position:relative; isolation:isolate; border-radius:14px; overflow:hidden; background:var(--g-primary); color:var(--g-light); min-height:350px; display:flex; flex-direction:column; padding:clamp(24px,4vw,46px); }
+  .demo-top { display:flex; align-items:center; justify-content:space-between; gap:12px; position:relative; z-index:2; font:700 10px var(--font-mono); letter-spacing:.16em; text-transform:uppercase; }
+  .demo-brand { display:flex; align-items:center; gap:8px; }
+  .demo-brand::before { content:''; width:12px; height:12px; border-radius:50%; border:3px solid var(--g-accent); }
+  .golden-demo__main { position:relative; z-index:2; flex:1; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:16px; max-width:55%; padding:35px 0 30px; }
+  .golden-demo__title { font:700 clamp(36px,5.6vw,72px)/.98 var(--font-display); letter-spacing:-.065em; }
+  .golden-demo__main p { max-width:350px; font-size:13px; line-height:1.65; }
+  .golden-demo__cta { display:inline-flex; align-items:center; gap:22px; background:var(--g-accent); color:var(--g-accent-text); padding:13px 17px; border-radius:99px; font:700 12px var(--font-body); }
+  .golden-demo__art { position:absolute; z-index:1; width:49%; max-width:500px; height:100%; right:1%; top:0; display:grid; place-items:center; pointer-events:none; }
+  .golden-demo__art svg { width:100%; max-height:100%; overflow:visible; }
+  .demo-orbit { fill:none; stroke:var(--g-light); opacity:.28; stroke-width:1; }
+  .demo-dark { fill:var(--g-dark); }
+  .demo-light { fill:var(--g-light); }
+  .demo-accent { fill:var(--g-accent); }
+  .demo-primary { fill:var(--g-primary); }
+  .demo-bottom { position:relative; z-index:2; display:flex; justify-content:space-between; align-items:center; gap:12px; padding-top:14px; border-top:1px solid var(--g-light); font:600 10px var(--font-mono); letter-spacing:.07em; }
+  .demo-colors { display:flex; flex-wrap:wrap; gap:5px; }
+  .demo-colors span { width:16px; height:16px; border-radius:50%; border:1px solid var(--g-light); }
+  .preview-note { font-size:12px; line-height:1.5; color:var(--muted); margin-top:10px; }
+  .preview-empty { padding:26px 16px; text-align:center; border:1px dashed var(--line-strong); border-radius:12px; color:var(--muted); font-size:13px; }
+  @media(max-width:720px) { .golden-formulas,.golden-palette { grid-template-columns:repeat(2,minmax(0,1fr)); } .golden-details,.golden-preview { padding:14px; } }
+  @media(max-width:600px) { .golden-demo { min-height:0; } .golden-demo__main { max-width:100%; padding:30px 0 10px; } .golden-demo__art { position:relative; top:auto; right:auto; width:100%; height:200px; } .golden-demo__art svg { width:auto; height:100%; max-width:100%; } .golden-demo__title { font-size:clamp(36px,9vw,54px); } .golden-palette .swatch__info { padding:10px; } .golden-palette .swatch__row { flex-wrap:wrap; } .golden-head .btn { flex:none; } }
+
 </style>
 </head>
 <body>
@@ -560,12 +606,12 @@
 </div>
 
 <button type="button" class="theme-toggle" id="themeToggle" aria-label="Activar modo claro" title="Alternar tema">
-  <i data-lucide="sun"></i><span id="themeLabel">Modo claro</span>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sun" aria-hidden="true" class="lucide lucide-sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg><span id="themeLabel">Modo claro</span>
 </button>
 
 <div class="wrap">
   <header class="hero rise">
-    <div class="hero__badge"><i data-lucide="swatch-book"></i></div>
+    <div class="hero__badge"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="swatch-book" aria-hidden="true" class="lucide lucide-swatch-book"><path d="M11 17a4 4 0 0 1-8 0V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2Z"></path><path d="M16.7 13H19a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H7"></path><path d="M7 17h.01"></path><path d="m11 8 2.3-2.3a2.4 2.4 0 0 1 3.404.004L18.6 7.6a2.4 2.4 0 0 1 .026 3.434L9.9 19.8"></path></svg></div>
     <h1>Croma<span>.</span></h1>
     <p>Escolha uma cor, explore harmonias e copie em um clique</p>
     <div class="hero__hint">
@@ -584,36 +630,33 @@
   <section class="panel controls rise d1" aria-label="Controles">
     <label class="picker" title="Escolher cor">
       <input type="color" id="picker" value="#4F46E5" aria-label="Escolher cor">
-      <span class="picker__icon"><i data-lucide="pipette"></i></span>
+      <span class="picker__icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="pipette" aria-hidden="true" class="lucide lucide-pipette"><path d="m12 9-8.414 8.414A2 2 0 0 0 3 18.828v1.344a2 2 0 0 1-.586 1.414A2 2 0 0 1 3.828 21h1.344a2 2 0 0 0 1.414-.586L15 12"></path><path d="m18 9 .4.4a1 1 0 1 1-3 3l-3.8-3.8a1 1 0 1 1 3-3l.4.4 3.4-3.4a1 1 0 1 1 3 3z"></path><path d="m2 22 .414-.414"></path></svg></span>
     </label>
     <div class="hex-field" title="Aceita 3 ou 6 dígitos — ex.: 003 vira #000033">
       <span>#</span>
-      <input id="hexInput" value="4F46E5" maxlength="7" spellcheck="false" autocomplete="off"
-        aria-label="Código hexadecimal, aceita 3 ou 6 dígitos">
+      <input id="hexInput" value="4F46E5" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Código hexadecimal, aceita 3 ou 6 dígitos">
     </div>
     <span class="sep" aria-hidden="true"></span>
     <button type="button" class="btn btn--primary" id="randomBtn">
-      <span class="ico"><i data-lucide="dices"></i></span>Aleatório
+      <span class="ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="dices" aria-hidden="true" class="lucide lucide-dices"><rect width="12" height="12" x="2" y="10" rx="2" ry="2"></rect><path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6"></path><path d="M6 18h.01"></path><path d="M10 14h.01"></path><path d="M15 6h.01"></path><path d="M18 9h.01"></path></svg></span>Aleatório
     </button>
     <button type="button" class="btn" id="imageBtn" title="Extrair cores de uma imagem (ou arraste / cole uma)">
-      <span class="ico"><i data-lucide="image-plus"></i></span>Imagem
+      <span class="ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="image-plus" aria-hidden="true" class="lucide lucide-image-plus"><path d="M16 5h6"></path><path d="M19 2v6"></path><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5"></path><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path><circle cx="9" cy="9" r="2"></circle></svg></span>Imagem
     </button>
-    <button type="button" class="btn" id="screenPick" title="Capturar uma cor de qualquer lugar do ecrã" hidden>
-      <span class="ico"><i data-lucide="pipette"></i></span>Conta-gotas
+    <button type="button" class="btn" id="screenPick" title="Capturar uma cor de qualquer lugar do ecrã">
+      <span class="ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="pipette" aria-hidden="true" class="lucide lucide-pipette"><path d="m12 9-8.414 8.414A2 2 0 0 0 3 18.828v1.344a2 2 0 0 1-.586 1.414A2 2 0 0 1 3.828 21h1.344a2 2 0 0 0 1.414-.586L15 12"></path><path d="m18 9 .4.4a1 1 0 1 1-3 3l-3.8-3.8a1 1 0 1 1 3-3l.4.4 3.4-3.4a1 1 0 1 1 3 3z"></path><path d="m2 22 .414-.414"></path></svg></span>Conta-gotas
     </button>
     <button type="button" class="btn" id="copyAll">
-      <span class="ico"><i data-lucide="copy"></i></span>Copiar
+      <span class="ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="copy" aria-hidden="true" class="lucide lucide-copy"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></span>Copiar
     </button>
     <button type="button" class="btn" id="copyCss" title="Copiar como variáveis CSS">
-      <span class="ico"><i data-lucide="code"></i></span>CSS
+      <span class="ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="code" aria-hidden="true" class="lucide lucide-code"><path d="m16 18 6-6-6-6"></path><path d="m8 6-6 6 6 6"></path></svg></span>CSS
     </button>
-    <button type="button" class="btn" id="customModeBtn" aria-pressed="false" title="Abrir editor de paleta personalizada">
-      <span class="ico"><i data-lucide="swatch-book"></i></span>Personalizada
-    </button>
-    <input type="file" id="fileInput" accept="image/*" hidden>
+    <button type="button" class="btn" id="customModeBtn" aria-pressed="false" title="Abrir editor de paleta personalizada"><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="swatch-book" aria-hidden="true" class="lucide lucide-swatch-book"><path d="M11 17a4 4 0 0 1-8 0V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2Z"></path><path d="M16.7 13H19a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H7"></path><path d="M7 17h.01"></path><path d="m11 8 2.3-2.3a2.4 2.4 0 0 1 3.404.004L18.6 7.6a2.4 2.4 0 0 1 .026 3.434L9.9 19.8"></path></svg></span>Personalizada</button>
+    <input type="file" id="fileInput" accept="image/*" hidden="">
   </section>
 
-  <section class="panel imgpanel rise" id="imgPanel" aria-label="Cores da imagem" hidden>
+  <section class="panel imgpanel rise" id="imgPanel" aria-label="Cores da imagem" hidden="">
     <div class="stage" id="stage">
       <div class="stage__inner">
         <canvas id="imgCanvas" aria-label="Imagem — clique ou arraste para escolher uma cor"></canvas>
@@ -622,11 +665,11 @@
     </div>
     <div class="imgside">
       <div class="imgside__head">
-        <h2><i data-lucide="image"></i> Cores da imagem</h2>
+        <h2><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="image" aria-hidden="true" class="lucide lucide-image"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path></svg> Cores da imagem</h2>
         <div class="imgside__tools">
-          <button type="button" class="mini" id="imgCopy" title="Copiar cores extraídas" aria-label="Copiar cores extraídas"><i data-lucide="copy"></i></button>
-          <button type="button" class="mini" id="imgChange" title="Trocar imagem" aria-label="Trocar imagem"><i data-lucide="image-up"></i></button>
-          <button type="button" class="mini" id="imgClose" title="Fechar" aria-label="Fechar"><i data-lucide="x"></i></button>
+          <button type="button" class="mini" id="imgCopy" title="Copiar cores extraídas" aria-label="Copiar cores extraídas"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="copy" aria-hidden="true" class="lucide lucide-copy"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button>
+          <button type="button" class="mini" id="imgChange" title="Trocar imagem" aria-label="Trocar imagem"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="image-up" aria-hidden="true" class="lucide lucide-image-up"><path d="M10.3 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10l-3.1-3.1a2 2 0 0 0-2.814.014L6 21"></path><path d="m14 19.5 3-3 3 3"></path><path d="M17 22v-5.5"></path><circle cx="9" cy="9" r="2"></circle></svg></button>
+          <button type="button" class="mini" id="imgClose" title="Fechar" aria-label="Fechar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" aria-hidden="true" class="lucide lucide-x"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
         </div>
       </div>
       <p class="imgside__sub">Clique ou arraste sobre a imagem para escolher qualquer cor. Clique numa cor abaixo para usá-la como base da paleta.</p>
@@ -634,9 +677,39 @@
     </div>
   </section>
 
-  <nav class="harmonies rise d2" id="harmonies" aria-label="Harmonias"></nav>
+  <nav class="harmonies rise d2" id="harmonies" aria-label="Harmonias"><button type="button" class="pill" data-harmony="mono" aria-pressed="false">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="moon" aria-hidden="true" class="lucide lucide-moon"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg>Monocromática
+    </button><button type="button" class="pill active" data-harmony="analog" aria-pressed="true">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sun" aria-hidden="true" class="lucide lucide-sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>Análoga
+    </button><button type="button" class="pill" data-harmony="comp" aria-pressed="false">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="contrast" aria-hidden="true" class="lucide lucide-contrast"><circle cx="12" cy="12" r="10"></circle><path d="M12 18a6 6 0 0 0 0-12z"></path></svg>Complementar
+    </button><button type="button" class="pill" data-harmony="split" aria-pressed="false">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="split" aria-hidden="true" class="lucide lucide-split"><path d="M16 3h5v5"></path><path d="M8 3H3v5"></path><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"></path><path d="m15 9 6-6"></path></svg>Complementar dividida
+    </button><button type="button" class="pill" data-harmony="tri" aria-pressed="false">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="triangle" aria-hidden="true" class="lucide lucide-triangle"><path d="M13.73 4a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path></svg>Tríade
+    </button><button type="button" class="pill" data-harmony="tetra" aria-pressed="false">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="square" aria-hidden="true" class="lucide lucide-square"><rect width="18" height="18" x="3" y="3" rx="2"></rect></svg>Tétrade
+    </button></nav>
 
-  <section class="custom-panel panel rise" id="customPanel" aria-labelledby="customTitle" hidden>
+
+  <section class="golden-panel" id="goldenPanel" hidden aria-label="Opções da proporção áurea">
+    <div class="golden-head">
+      <button class="btn golden-info" type="button" id="goldenInfo" aria-expanded="false" aria-controls="goldenDetails" aria-label="Mostrar informação sobre a proporção áurea" title="Sobre a regra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></button>
+      <button class="btn" type="button" id="goldenExample"><span class="ico"><i data-lucide="palette"></i></span>Exemplo</button>
+    </div>
+    <div class="panel golden-details" id="goldenDetails" hidden>
+      <h2>Proporção áurea</h2><p>Quatro cores com funções distintas, calculadas a partir da cor principal no espaço HSV (matiz, saturação e brilho).</p>
+      <div class="golden-formulas">
+        <div class="golden-formula"><strong>01 · Principal</strong><span>H, S, V originais</span></div>
+        <div class="golden-formula"><strong>02 · Destaque</strong><span>H − 137,5°<br>S original · V 95%</span></div>
+        <div class="golden-formula"><strong>03 · Claro</strong><span>H original<br>S × 0,382 · V 81%</span></div>
+        <div class="golden-formula"><strong>04 · Escuro</strong><span>H e S originais<br>V × 0,382</span></div>
+      </div>
+      <p class="golden-note">As quatro cores acompanham a cor base automaticamente. O bloqueio individual fica desactivado neste modo para preservar a fórmula. A regra é uma heurística visual, não uma garantia de contraste acessível.</p>
+    </div>
+  </section>
+
+  <section class="custom-panel panel rise" id="customPanel" aria-labelledby="customTitle" hidden="">
     <div class="custom-head">
       <div>
         <h2 id="customTitle">A minha paleta</h2>
@@ -648,26 +721,24 @@
       <label class="custom-color" title="Escolher uma cor">
         <input type="color" id="customPicker" value="#4F46E5" aria-label="Escolher cor para a paleta personalizada">
       </label>
-      <button type="button" class="btn" id="customEyeDropper" title="Capturar uma cor do ecrã" aria-label="Conta-gotas para a paleta personalizada" hidden>
-        <span class="ico"><i data-lucide="pipette"></i></span>Conta-gotas
+      <button type="button" class="btn" id="customEyeDropper" title="Capturar uma cor do ecrã" aria-label="Conta-gotas para a paleta personalizada">
+        <span class="ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="pipette" aria-hidden="true" class="lucide lucide-pipette"><path d="m12 9-8.414 8.414A2 2 0 0 0 3 18.828v1.344a2 2 0 0 1-.586 1.414A2 2 0 0 1 3.828 21h1.344a2 2 0 0 0 1.414-.586L15 12"></path><path d="m18 9 .4.4a1 1 0 1 1-3 3l-3.8-3.8a1 1 0 1 1 3-3l.4.4 3.4-3.4a1 1 0 1 1 3 3z"></path><path d="m2 22 .414-.414"></path></svg></span>Conta-gotas
       </button>
       <div class="hex-field custom-hex">
         <span>#</span><input id="customHex" value="4F46E5" maxlength="6" spellcheck="false" aria-label="Código hexadecimal da cor personalizada">
       </div>
-      <button type="button" class="btn btn--primary" id="addCustomColor"><span class="ico"><i data-lucide="plus"></i></span>Adicionar cor</button>
-      <button type="button" class="btn" id="addGeneratedPalette"><span class="ico"><i data-lucide="palette"></i></span>Adicionar paleta actual</button>
+      <button type="button" class="btn btn--primary" id="addCustomColor"><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus" aria-hidden="true" class="lucide lucide-plus"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></span>Adicionar cor</button>
+      <button type="button" class="btn" id="addGeneratedPalette"><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="palette" aria-hidden="true" class="lucide lucide-palette"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"></path><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle></svg></span>Adicionar paleta actual</button>
     </div>
-    <div class="custom-swatches" id="customSwatches">
-      <p class="custom-empty">As cores que adicionar aparecerão aqui</p>
-    </div>
+    <div class="custom-swatches" id="customSwatches"><p class="custom-empty">As cores que adicionar aparecerão aqui</p></div>
     <div class="custom-save">
       <input type="text" id="customName" maxlength="40" placeholder="Nome da paleta, por exemplo: Identidade visual" aria-label="Nome da paleta personalizada">
-      <button type="button" class="btn btn--primary" id="saveCustomPalette"><span class="ico"><i data-lucide="save"></i></span>Guardar paleta</button>
-      <button type="button" class="btn" id="copyCustomPalette"><span class="ico"><i data-lucide="copy"></i></span>Copiar cores</button>
-      <button type="button" class="btn" id="copyCustomCss" title="Copiar paleta como variáveis CSS"><span class="ico"><i data-lucide="code"></i></span>Copiar CSS</button>
+      <button type="button" class="btn btn--primary" id="saveCustomPalette"><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="save" aria-hidden="true" class="lucide lucide-save"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"></path><path d="M7 3v4a1 1 0 0 0 1 1h7"></path></svg></span>Guardar paleta</button>
+      <button type="button" class="btn" id="copyCustomPalette"><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="copy" aria-hidden="true" class="lucide lucide-copy"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></span>Copiar cores</button>
+      <button type="button" class="btn" id="copyCustomCss" title="Copiar paleta como variáveis CSS"><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="code" aria-hidden="true" class="lucide lucide-code"><path d="m16 18 6-6-6-6"></path><path d="m8 6-6 6 6 6"></path></svg></span>Copiar CSS</button>
       <button type="button" class="btn" id="clearCustomPalette">Limpar</button>
     </div>
-    <div class="saved-palettes" id="savedPalettes" hidden>
+    <div class="saved-palettes" id="savedPalettes" hidden="">
       <h3>Paletas guardadas</h3>
       <div id="savedPaletteList"></div>
     </div>
@@ -675,9 +746,37 @@
   <section class="palette rise d3" id="palette" aria-label="Paleta"></section>
 
 
+
+  <section class="panel golden-preview" id="goldenPreview" aria-labelledby="goldenPreviewTitle">
+    <div class="preview-head"><h2 id="goldenPreviewTitle">Pré-visualização da combinação</h2><span class="preview-mode" id="previewMode"></span></div>
+    <div class="preview-empty" id="previewEmpty" hidden>Adicione uma cor à sua paleta para ver a pré-visualização.</div>
+    <div class="golden-demo" id="goldenDemo">
+      <div class="demo-top"><span class="demo-brand">Croma / Estudo de cor</span><span>Design &amp; cor</span></div>
+      <div class="golden-demo__main"><div class="golden-demo__title">A cor tem<br>poder.</div><p>Explore a identidade visual que nasce da sua combinação de cores.</p><span class="golden-demo__cta">Explorar a cor <span aria-hidden="true">↗</span></span></div>
+      <div class="golden-demo__art" aria-hidden="true">
+        <svg viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg">
+          <circle class="demo-orbit" cx="214" cy="170" r="145"/><circle class="demo-orbit" cx="214" cy="170" r="112"/>
+          <ellipse class="demo-orbit" cx="214" cy="170" rx="180" ry="65" transform="rotate(-35 214 170)" stroke-dasharray="3 7"/>
+          <g transform="translate(214 170) rotate(-25)">
+            <rect class="demo-dark" x="-76" y="-58" width="175" height="175" rx="48"/>
+            <rect class="demo-accent" x="-91" y="-91" width="175" height="175" rx="48"/>
+            <rect class="demo-primary" x="-64" y="-64" width="121" height="121" rx="31"/>
+            <circle class="demo-light" cx="-3.5" cy="-3.5" r="33"/>
+            <path class="demo-dark" d="M-3.5 -36.5 A33 33 0 0 1 -3.5 29.5 Z"/>
+          </g>
+          <circle class="demo-light" cx="102" cy="80" r="9"/><circle class="demo-accent" cx="342" cy="238" r="6"/>
+          <path class="demo-light" d="M345 45l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/>
+          <path class="demo-light" opacity=".7" d="M65 250l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+        </svg>
+      </div>
+      <div class="demo-bottom"><span id="previewCount"></span><div class="demo-colors" id="previewColors" aria-hidden="true"></div></div>
+    </div>
+    <p class="preview-note" id="previewNote" hidden></p>
+  </section>
+
   <section class="shades rise d4" aria-label="Tons e sombras">
     <div class="shades__head">
-      <h2><i data-lucide="layers"></i> Tons e sombras</h2>
+      <h2><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="layers" aria-hidden="true" class="lucide lucide-layers"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg> Tons e sombras</h2>
       <span class="shades__base" id="shadesBase">#4F46E5</span>
     </div>
     <div class="shades__row" id="shades"></div>
@@ -686,19 +785,17 @@
 
 <div class="dropzone" id="dropzone" aria-hidden="true">
   <div class="dropzone__box">
-    <i data-lucide="image-down"></i>
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="image-down" aria-hidden="true" class="lucide lucide-image-down"><path d="M10.3 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10l-3.1-3.1a2 2 0 0 0-2.814.014L6 21"></path><path d="m14 19 3 3v-5.5"></path><path d="m17 22 3-3"></path><circle cx="9" cy="9" r="2"></circle></svg>
     Solte a imagem aqui
     <small>Vamos extrair as cores dela</small>
   </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite">
-  <span class="toast__icon"><i data-lucide="check"></i></span>
+  <span class="toast__icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" aria-hidden="true" class="lucide lucide-check"><path d="M20 6 9 17l-5-5"></path></svg></span>
   <span id="toastMsg">Copiado</span>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
-<script>window.lucide || document.write('<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"><\/script>');</script>
 <script>
 /* ============ utilidades ============ */
 const $ = (s) => document.querySelector(s);
@@ -785,8 +882,79 @@ function contrastBadge(hex) {
   return ratio.toFixed(1) + ' ' + level;
 }
 
+
+/* HSV / HSB: a regra do vídeo usa brilho, não luminosidade HSL. */
+function rgbToHsv(r, g, b) {
+  r /= 255; g /= 255; b /= 255;
+  const max = Math.max(r,g,b), min = Math.min(r,g,b), d = max-min;
+  let h = 0;
+  if (d) {
+    if (max === r) h = 60 * (((g-b)/d) % 6);
+    else if (max === g) h = 60 * ((b-r)/d+2);
+    else h = 60 * ((r-g)/d+4);
+  }
+  return {h:(h+360)%360, s:max ? d/max*100 : 0, v:max*100};
+}
+function hsvToHex(h,s,v) {
+  h = ((h%360)+360)%360; s=clamp(s,0,100)/100; v=clamp(v,0,100)/100;
+  const c=v*s, x=c*(1-Math.abs((h/60)%2-1)), m=v-c;
+  const [r,g,b] = [[c,x,0],[x,c,0],[0,c,x],[0,x,c],[x,0,c],[c,0,x]][Math.floor(h/60)];
+  return rgbToHex((r+m)*255,(g+m)*255,(b+m)*255);
+}
+const GOLDEN_ROLES = ['Principal','Destaque','Claro','Escuro'];
+const GOLDEN_KEYS = ['principal','destaque','claro','escuro'];
+function goldenPalette(hex) {
+  const {r,g,b}=hexToRgb(hex);
+  const {h,s,v}=rgbToHsv(r,g,b);
+  return [hex.toUpperCase(),hsvToHex(h-137.5,s,95),hsvToHex(h,s*0.382,81),hsvToHex(h,s,v*0.382)];
+}
+function readableInk(hex) {
+  return contrastRatio(hexToRgb(hex),hexToRgb('#FFFFFF')) >= contrastRatio(hexToRgb(hex),hexToRgb('#000000')) ? '#FFFFFF' : '#000000';
+}
+function colorContrast(a,b) { return contrastRatio(hexToRgb(a),hexToRgb(b)); }
+function strongestInk(bg, candidates) {
+  const best = candidates.slice().sort((a,b)=>colorContrast(bg,b)-colorContrast(bg,a))[0];
+  return best && colorContrast(bg,best)>=4.5 ? best : readableInk(bg);
+}
+function renderPalettePreview(colors, mode) {
+  const demo = $('#goldenDemo');
+  const name = mode === 'custom' ? 'Personalizada' : HARMONIES.find(h=>h.id===mode).name;
+  $('#previewMode').textContent = name;
+  $('#previewEmpty').hidden = colors.length > 0;
+  demo.hidden = !colors.length;
+  const note = $('#previewNote');
+  note.hidden = true;
+  if (!colors.length) return;
+  let primary, accent, light, dark, buttonInk;
+  if (mode === 'golden') {
+    [primary,accent,light,dark] = colors;
+    buttonInk = dark;
+  } else {
+    // Use a cor principal da paleta visível, respeitando cores bloqueadas.
+    const primaryIndex = ['mono','analog'].includes(mode) ? 2 : 0;
+    primary = colors[primaryIndex] || colors[0];
+    const others = colors.filter((c,i)=>i!==primaryIndex && c!==primary);
+    const hue = c=>rgbToHsl(...Object.values(hexToRgb(c))).h;
+    const hueDistance = c=>{ const d=Math.abs(hue(c)-hue(primary)); return Math.min(d,360-d); };
+    // Favorece a diferença de matiz e de contraste para o botão.
+    const score = c=>hueDistance(c)/180 + Math.log2(colorContrast(c,primary));
+    accent = others.slice().sort((a,b)=>score(b)-score(a))[0] || readableInk(primary);
+    light = strongestInk(primary, others);
+    dark = colors.slice().sort((a,b)=>luminance(hexToRgb(a))-luminance(hexToRgb(b)))[0];
+    buttonInk = strongestInk(accent, [dark,...colors.filter(c=>c!==accent)]);
+  }
+  for (const [role,value] of Object.entries({primary,accent,light,dark,'accent-text':buttonInk})) demo.style.setProperty('--g-'+role,value);
+  $('#previewCount').textContent = `${String(colors.length).padStart(2,'0')} ${colors.length===1?'COR':'CORES'} / CROMA`;
+  $('#previewColors').replaceChildren(...colors.map(hex=>{const el=document.createElement('span');el.style.background=hex;return el;}));
+  if (mode === 'golden' && (colorContrast(primary,light)<4.5 || colorContrast(accent,buttonInk)<4.5)) {
+    note.textContent='Contraste reduzido nesta combinação. A pré-visualização mantém as cores exactas da regra.';
+    note.hidden=false;
+  }
+}
+
 /* ============ harmonias ============ */
 const HARMONIES = [
+  { id: 'golden', name: 'Proporção áurea', icon: 'sparkles' },
   { id: 'mono',   name: 'Monocromática',        icon: 'moon',     hues: [0, 0, 0, 0, 0],         lights: [-32, -16, 0, 16, 32], sats: [0, -8, 0, 8, -4] },
   { id: 'analog', name: 'Análoga',              icon: 'sun',      hues: [-40, -20, 0, 20, 40],   lights: [8, -6, 0, -6, 8],     sats: [0, 0, 0, 0, 0] },
   { id: 'comp',   name: 'Complementar',         icon: 'contrast', hues: [0, 0, 180, 180, 0],     lights: [0, 22, -14, 14, -22], sats: [0, -8, 0, -8, 6] },
@@ -799,12 +967,22 @@ const HARMONIES = [
 let baseHex = '#4F46E5';
 let activeHarmony = 'analog';
 let currentPalette = [];
+let regularPalette = [];
 const locked = [false, false, false, false, false];
 let imageColors = [];
 
 /* ============ ícones ============ */
+const ICONS = {"sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"></circle><path d=\"M12 2v2\"></path><path d=\"M12 20v2\"></path><path d=\"m4.93 4.93 1.41 1.41\"></path><path d=\"m17.66 17.66 1.41 1.41\"></path><path d=\"M2 12h2\"></path><path d=\"M20 12h2\"></path><path d=\"m6.34 17.66-1.41 1.41\"></path><path d=\"m19.07 4.93-1.41 1.41\"></path>", "swatch-book": "<path d=\"M11 17a4 4 0 0 1-8 0V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2Z\"></path><path d=\"M16.7 13H19a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H7\"></path><path d=\"M7 17h.01\"></path><path d=\"m11 8 2.3-2.3a2.4 2.4 0 0 1 3.404.004L18.6 7.6a2.4 2.4 0 0 1 .026 3.434L9.9 19.8\"></path>", "pipette": "<path d=\"m12 9-8.414 8.414A2 2 0 0 0 3 18.828v1.344a2 2 0 0 1-.586 1.414A2 2 0 0 1 3.828 21h1.344a2 2 0 0 0 1.414-.586L15 12\"></path><path d=\"m18 9 .4.4a1 1 0 1 1-3 3l-3.8-3.8a1 1 0 1 1 3-3l.4.4 3.4-3.4a1 1 0 1 1 3 3z\"></path><path d=\"m2 22 .414-.414\"></path>", "dices": "<rect height=\"12\" rx=\"2\" ry=\"2\" width=\"12\" x=\"2\" y=\"10\"></rect><path d=\"m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6\"></path><path d=\"M6 18h.01\"></path><path d=\"M10 14h.01\"></path><path d=\"M15 6h.01\"></path><path d=\"M18 9h.01\"></path>", "image-plus": "<path d=\"M16 5h6\"></path><path d=\"M19 2v6\"></path><path d=\"M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5\"></path><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\"></path><circle cx=\"9\" cy=\"9\" r=\"2\"></circle>", "copy": "<rect height=\"14\" rx=\"2\" ry=\"2\" width=\"14\" x=\"8\" y=\"8\"></rect><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"></path>", "code": "<path d=\"m16 18 6-6-6-6\"></path><path d=\"m8 6-6 6 6 6\"></path>", "image": "<rect height=\"18\" rx=\"2\" ry=\"2\" width=\"18\" x=\"3\" y=\"3\"></rect><circle cx=\"9\" cy=\"9\" r=\"2\"></circle><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\"></path>", "image-up": "<path d=\"M10.3 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10l-3.1-3.1a2 2 0 0 0-2.814.014L6 21\"></path><path d=\"m14 19.5 3-3 3 3\"></path><path d=\"M17 22v-5.5\"></path><circle cx=\"9\" cy=\"9\" r=\"2\"></circle>", "x": "<path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path>", "moon": "<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\"></path>", "contrast": "<circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 18a6 6 0 0 0 0-12z\"></path>", "split": "<path d=\"M16 3h5v5\"></path><path d=\"M8 3H3v5\"></path><path d=\"M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3\"></path><path d=\"m15 9 6-6\"></path>", "triangle": "<path d=\"M13.73 4a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z\"></path>", "square": "<rect height=\"18\" rx=\"2\" width=\"18\" x=\"3\" y=\"3\"></rect>", "plus": "<path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path>", "palette": "<path d=\"M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z\"></path><circle cx=\"13.5\" cy=\"6.5\" fill=\"currentColor\" r=\".5\"></circle><circle cx=\"17.5\" cy=\"10.5\" fill=\"currentColor\" r=\".5\"></circle><circle cx=\"6.5\" cy=\"12.5\" fill=\"currentColor\" r=\".5\"></circle><circle cx=\"8.5\" cy=\"7.5\" fill=\"currentColor\" r=\".5\"></circle>", "save": "<path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\"></path><path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\"></path><path d=\"M7 3v4a1 1 0 0 0 1 1h7\"></path>", "lock-open": "<rect height=\"11\" rx=\"2\" ry=\"2\" width=\"18\" x=\"3\" y=\"11\"></rect><path d=\"M7 11V7a5 5 0 0 1 9.9-1\"></path>", "check": "<path d=\"M20 6 9 17l-5-5\"></path>", "layers": "<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"></path><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"></path><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"></path>", "image-down": "<path d=\"M10.3 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10l-3.1-3.1a2 2 0 0 0-2.814.014L6 21\"></path><path d=\"m14 19 3 3v-5.5\"></path><path d=\"m17 22 3-3\"></path><circle cx=\"9\" cy=\"9\" r=\"2\"></circle>", "lock": "<rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>", "sparkles": "<path d=\"M9.5 2 12 9l7 2.5-7 2.5L9.5 21 7 14l-7-2.5L7 9Z\" transform=\"translate(2 0) scale(.85 1)\"/><path d=\"M19 2v6m-3-3h6M19 14v6m-3-3h6\"/>", "folder-open": "<path d=\"M3 19V5a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v2\"/><path d=\"m3 19 3-9h16l-3 9Z\"/>", "trash-2": "<path d=\"M3 6h18M8 6V3h8v3M5 6l1 15h12l1-15M10 10v7m4-7v7\"/>"};
 function refreshIcons() {
-  if (window.lucide) lucide.createIcons();
+  document.querySelectorAll('[data-lucide]').forEach(el => {
+    const name = el.getAttribute('data-lucide');
+    if (!ICONS[name]) return;
+    if (el.tagName.toLowerCase() === 'svg' && el.dataset.renderedIcon === name) return;
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    for (const [key, value] of Object.entries({width:'24',height:'24',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'2','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true','data-lucide':name,'data-rendered-icon':name})) svg.setAttribute(key,value);
+    svg.innerHTML = ICONS[name];
+    el.replaceWith(svg);
+  });
 }
 
 /* ============ toast + copiar ============ */
@@ -850,6 +1028,9 @@ function renderHarmonyPills() {
 }
 
 function render() {
+  const golden = activeHarmony === 'golden';
+  $('#goldenPanel').hidden = !golden || customMode;
+  $('#palette').classList.toggle('golden-palette', golden);
   $('#customPanel').hidden = !customMode;
   $('#palette').hidden = customMode;
   $('.shades').hidden = customMode;
@@ -863,25 +1044,32 @@ function render() {
   const { h, s, l } = rgbToHsl(rgb.r, rgb.g, rgb.b);
   const def = HARMONIES.find(x => x.id === activeHarmony);
 
+  if (golden) {
+    currentPalette = goldenPalette(baseHex);
+  } else {
   const generated = def.hues.map((dh, i) => {
     const H = h + dh;
     const S = clamp(s + (def.sats?.[i] ?? 0), 6, 100);
     const L = clamp(l + def.lights[i], 5, 97);
     return hslToHex(H, S, L);
   });
-  currentPalette = generated.map((hex, i) => (locked[i] && currentPalette[i]) ? currentPalette[i] : hex);
+  regularPalette = generated.map((hex, i) => (locked[i] && regularPalette[i]) ? regularPalette[i] : hex);
+  currentPalette = regularPalette.slice();
+  }
+
+  renderPalettePreview(customMode ? customColors : currentPalette, customMode ? 'custom' : activeHarmony);
 
   $('#palette').innerHTML = currentPalette.map((hex, i) => {
     const c = hexToRgb(hex);
     return `
-      <article class="swatch${locked[i] ? ' is-locked' : ''}" data-hex="${hex}" title="Copiar ${hex}">
+      <article class="swatch${!golden && locked[i] ? ' is-locked' : ''}" data-hex="${hex}" title="Copiar ${hex}">
         <div class="swatch__color" style="background:${hex}">
           <span class="swatch__num">0${i + 1}</span>
           <div class="swatch__actions">
-            <button type="button" class="swatch__btn${locked[i] ? ' is-on' : ''}" data-lock="${i}"
+            ${golden ? '' : `<button type="button" class="swatch__btn${locked[i] ? ' is-on' : ''}" data-lock="${i}"
               title="${locked[i] ? 'Desbloquear cor' : 'Bloquear cor'}" aria-label="${locked[i] ? 'Desbloquear cor' : 'Bloquear cor'}">
               <span class="ico"><i data-lucide="${locked[i] ? 'lock' : 'lock-open'}"></i></span>
-            </button>
+            </button>`}
             <button type="button" class="swatch__btn" data-copy="${hex}" title="Copiar ${hex}" aria-label="Copiar ${hex}">
               <span class="ico ico--copy"><i data-lucide="copy"></i></span>
               <span class="ico ico--check"><i data-lucide="check"></i></span>
@@ -890,11 +1078,13 @@ function render() {
           <span class="swatch__tap"><i data-lucide="copy"></i>Copiar</span>
         </div>
         <div class="swatch__info">
+          ${golden ? `<span class="swatch__role">${GOLDEN_ROLES[i]}</span>` : ''}
           <div class="swatch__row">
             <span class="swatch__hex">${hex}</span>
             <span class="swatch__badge" title="Contraste com texto branco">${contrastBadge(hex)}</span>
           </div>
           <div class="swatch__rgb">rgb(${c.r}, ${c.g}, ${c.b})</div>
+          ${golden ? `<div class="swatch__rgb">HSV ${Object.values(rgbToHsv(c.r,c.g,c.b)).map((x,j)=> Math.round(x*10)/10+(j===0?'°':'%')).join(' · ')}</div>` : ''}
         </div>
       </article>`;
   }).join('');
@@ -1210,13 +1400,21 @@ $('#hexInput').addEventListener('blur', e => {
 });
 
 $('#randomBtn').addEventListener('click', randomize);
+$('#goldenExample').addEventListener('click', () => setBase('#003BB2'));
+$('#goldenInfo').addEventListener('click', () => {
+  const info = $('#goldenInfo'), details = $('#goldenDetails');
+  const expanded = details.hidden;
+  details.hidden = !expanded;
+  info.setAttribute('aria-expanded', String(expanded));
+  info.setAttribute('aria-label', (expanded?'Ocultar':'Mostrar')+' informação sobre a proporção áurea');
+});
 
 $('#copyAll').addEventListener('click', () => {
   copyText(currentPalette.join(', '), 'Paleta copiada!');
 });
 
 $('#copyCss').addEventListener('click', () => {
-  const css = ':root {\n' + currentPalette.map((c, i) => `  --cor-${i + 1}: ${c};`).join('\n') + '\n}';
+  const css = ':root {\n' + currentPalette.map((c, i) => `  --cor-${activeHarmony === 'golden' ? GOLDEN_KEYS[i] : i + 1}: ${c};`).join('\n') + '\n}';
   copyText(css, 'CSS copiado!');
 });
 
@@ -1283,6 +1481,7 @@ let savedCustomPalettes = (() => {
 })();
 
 function renderCustomColors() {
+  if (customMode) renderPalettePreview(customColors, 'custom');
   $('#customCount').textContent = `${customColors.length} ${customColors.length === 1 ? 'cor' : 'cores'}`;
   $('#customSwatches').innerHTML = customColors.length ? customColors.map((hex, i) => `
     <div class="custom-swatch">
@@ -1398,7 +1597,7 @@ $('#copyCustomCss').addEventListener('click', () => {
     toast('Adicione cores à sua paleta primeiro');
     return;
   }
-  const css = ':root {\\n' + customColors.map((color, i) => `  --croma-cor-${i + 1}: ${color};`).join('\\n') + '\\n}';
+  const css = ':root {\n' + customColors.map((color, i) => `  --croma-cor-${i + 1}: ${color};`).join('\n') + '\n}';
   copyText(css, 'CSS da paleta copiado!');
 });
 $('#saveCustomPalette').addEventListener('click', () => {
